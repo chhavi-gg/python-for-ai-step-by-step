@@ -1,48 +1,48 @@
 # Python for AI, Step by Step
 
-Learn the Python you need for AI in twelve small steps. You start with one printed sentence and end with a helper that answers questions from your own notes, and says "I don't know" when they don't have the answer. The code runs in the page, so there is nothing to install and no key to get.
+Learn the Python behind AI in twelve small steps, with pictures and things to click. There is nothing to install, nothing to type and nothing to wait for. You start with one sentence and end with a helper that answers from your own notes, and says "I don't know" when they don't have the answer.
 
 **[Start step 1](https://chhavi-gg.github.io/python-for-ai-step-by-step/)**
 
-![Step 12: the code on the left, and what it prints on the right](docs/page.jpg)
+![Twelve steps, from printing a sentence to a helper that answers from your notes](docs/cover.jpg)
 
 You don't need to know any programming.
 
+## How each step works
+
+![Step 8: notes sorted by score on the left, and the Python lines explained on the right](docs/page.jpg)
+
+1. **See the idea** in three or four pictures.
+2. **Click something** and watch what happens.
+3. **Read the few lines of Python** that do it, each one explained in plain words.
+4. **Answer one question** to check that it makes sense.
+
 ## The twelve steps
 
-![Twelve steps, from printing a sentence to a helper that answers from your notes](docs/cover.jpg)
-
-| Step | You learn | At the end |
+| Step | The idea | In Python |
 |---|---|---|
-| **[1. Say something](https://chhavi-gg.github.io/python-for-ai-step-by-step/#1)**<br>[Code](steps/01-say-something.py) | Variables and f-strings | Three sentences, with your own numbers inside. |
-| **[2. Make a choice](https://chhavi-gg.github.io/python-for-ai-step-by-step/#2)**<br>[Code](steps/02-make-a-choice.py) | if, elif and else | The library is closed, because 18 is not less than 18. |
-| **[3. Go through a list](https://chhavi-gg.github.io/python-for-ai-step-by-step/#3)**<br>[Code](steps/03-go-through-a-list.py) | Lists and loops | Five notes, each with its number. |
-| **[4. Write a function](https://chhavi-gg.github.io/python-for-ai-step-by-step/#4)**<br>[Code](steps/04-write-a-function.py) | def, return and str methods | It finds “book” and “wifi”, but nothing for “parking”. |
-| **[5. Cut text into words](https://chhavi-gg.github.io/python-for-ai-step-by-step/#5)**<br>[Code](steps/05-cut-text-into-words.py) | Regular expressions and sets | The book note shares four words with the question. |
-| **[6. Count with a dictionary](https://chhavi-gg.github.io/python-for-ai-step-by-step/#6)**<br>[Code](steps/06-count-with-a-dictionary.py) | Dictionaries | “the” is in three notes. “wifi” is in one. |
-| **[7. Give rare words more weight](https://chhavi-gg.github.io/python-for-ai-step-by-step/#7)**<br>[Code](steps/07-give-rare-words-more-weight.py) | Weights and logarithms | The bar for “wifi” is much longer than the bar for “the”. |
-| **[8. Find the best note](https://chhavi-gg.github.io/python-for-ai-step-by-step/#8)**<br>[Code](steps/08-find-the-best-note.py) | Sorting by a score | The wifi and card questions find the right note. The parking one can’t. |
-| **[9. Turn text into numbers](https://chhavi-gg.github.io/python-for-ai-step-by-step/#9)**<br>[Code](steps/09-turn-text-into-numbers.py) | Vectors and cosine similarity | “When can I come?” is closest to the opening hours, with no shared word. |
-| **[10. Write the prompt](https://chhavi-gg.github.io/python-for-ai-step-by-step/#10)**<br>[Code](steps/10-write-the-prompt.py) | Building text for a model | The complete text a model would get, and its size. |
-| **[11. Check the reply](https://chhavi-gg.github.io/python-for-ai-step-by-step/#11)**<br>[Code](steps/11-check-the-reply.py) | JSON, try and except | The first reply is fine. The other two are caught. |
-| **[12. Put it together](https://chhavi-gg.github.io/python-for-ai-step-by-step/#12)**<br>[Code](steps/12-put-it-together.py) | Search, prompt, reply, check | Two answers from the notes, and one honest “I don’t know”. |
+| **[1. Say something](https://chhavi-gg.github.io/python-for-ai-step-by-step/#1)** | Give a value a name, and you can use it again and again. That name is called a variable. | Variables and f-strings<br>[Code](steps/01-say-something.py) |
+| **[2. Make a choice](https://chhavi-gg.github.io/python-for-ai-step-by-step/#2)** | The computer asks a question with a yes or no answer, and then takes one path. | if, elif and else<br>[Code](steps/02-make-a-choice.py) |
+| **[3. Go through a list](https://chhavi-gg.github.io/python-for-ai-step-by-step/#3)** | A list keeps many things in order. A loop takes them one by one, so you write the work only once. | Lists and loops<br>[Code](steps/03-go-through-a-list.py) |
+| **[4. Write a function](https://chhavi-gg.github.io/python-for-ai-step-by-step/#4)** | A function is a small machine. A word goes in, and every note with that word comes out. | Functions<br>[Code](steps/04-write-a-function.py) |
+| **[5. Cut text into words](https://chhavi-gg.github.io/python-for-ai-step-by-step/#5)** | Compare whole words instead of letters. First make everything small, then cut the sentence into pieces. | Regular expressions and sets<br>[Code](steps/05-cut-text-into-words.py) |
+| **[6. Count with a dictionary](https://chhavi-gg.github.io/python-for-ai-step-by-step/#6)** | A dictionary finds a value by its name, like a phone book. Here it keeps one number for each word. | Dictionaries<br>[Code](steps/06-count-with-a-dictionary.py) |
+| **[7. Give rare words more weight](https://chhavi-gg.github.io/python-for-ai-step-by-step/#7)** | A word that is in every note tells you nothing. A rare word is a strong hint, so it counts for more. | Weights and logarithms<br>[Code](steps/07-give-rare-words-more-weight.py) |
+| **[8. Find the best note](https://chhavi-gg.github.io/python-for-ai-step-by-step/#8)** | Add up the weights of the words a note shares with the question. The highest score goes on top. | Sorting by a score<br>[Code](steps/08-find-the-best-note.py) |
+| **[9. Turn text into numbers](https://chhavi-gg.github.io/python-for-ai-step-by-step/#9)** | People use different words for the same thing. So AI turns a text into numbers that hold its meaning. | Embeddings and similarity<br>[Code](steps/09-turn-text-into-numbers.py) |
+| **[10. Write the prompt](https://chhavi-gg.github.io/python-for-ai-step-by-step/#10)** | A model only knows what you send it. So send three things: the rules, the notes you found and the question. | Building a prompt<br>[Code](steps/10-write-the-prompt.py) |
+| **[11. Check the reply](https://chhavi-gg.github.io/python-for-ai-step-by-step/#11)** | A model can be wrong and still sound sure. So check each reply before you show it to anyone. | JSON, try and except<br>[Code](steps/11-check-the-reply.py) |
+| **[12. Put it together](https://chhavi-gg.github.io/python-for-ai-step-by-step/#12)** | All the parts become one helper. It answers from your notes, or it says that it doesn’t know. | Search, prompt, reply, check<br>[Code](steps/12-put-it-together.py) |
 
-## What you have built by step 12
+## What you understand by step 12
 
 ![A question goes through a search, a prompt, a model and a check](docs/how.jpg)
 
-This pattern is called RAG (retrieval-augmented generation). The model in step 12 is a stand-in that repeats the best note, so you can see every part work without a key. The comment above it shows where a real model goes.
+This pattern is called RAG (retrieval-augmented generation). The model in step 12 is a stand-in that repeats the best note, so you can follow every part without a key.
 
-## How each step works
+## If you want to run the Python
 
-1. Read the few lines at the top.
-2. Look at the code. The lines marked in green are new.
-3. Change something and press **Run my code**, or press Ctrl and Enter.
-4. If it breaks, you see the line and the reason. **Undo my changes** brings the working code back.
-
-## Run it on your computer
-
-Every step is also a normal Python file. With [Python](https://www.python.org/downloads/) 3.10 or newer:
+You don't have to. But each step is also a normal Python file, and the page shows the same numbers as the code. With [Python](https://www.python.org/downloads/) 3.10 or newer:
 
 ```
 git clone https://github.com/chhavi-gg/python-for-ai-step-by-step.git
@@ -50,13 +50,7 @@ cd python-for-ai-step-by-step
 python steps/01-say-something.py
 ```
 
-To check all twelve, run `python test/test_steps.py`. To open the guide itself, run `python -m http.server` and go to http://localhost:8000.
-
-## Good to know
-
-- The first visit loads Python into your browser, which can take a few seconds.
-- Your code runs only in your browser and isn't sent anywhere.
-- Changes are gone when you reload the page, so copy anything you want to keep.
+To check all twelve, run `python test/test_steps.py`. To check the page, run `node --test`. To open the guide itself, run `python -m http.server` and go to http://localhost:8000.
 
 ## Where to go next
 
@@ -64,4 +58,4 @@ To check all twelve, run `python test/test_steps.py`. To open the guide itself, 
 - [RAG with Sources](https://github.com/chhavi-gg/rag-with-sources): step 12, grown up.
 - [Agentic AI Learning Path](https://github.com/chhavi-gg/agentic-ai-learning-path): what comes after that.
 
-Python runs in the page with [Pyodide](https://pyodide.org) (MPL-2.0). This guide is under the MIT licence. See [LICENSE](LICENSE).
+The icons are [Fluent UI System Color Icons](https://github.com/microsoft/fluentui-system-icons) (MIT). This guide is under the MIT licence. See [LICENSE](LICENSE).

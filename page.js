@@ -1,122 +1,59 @@
-import { LESSONS } from './lessons.js';
+import { NAME, CODE, LESSONS } from './lessons.js';
+import { PARTS, PICTURES } from './pictures.js';
+import { mount } from './play.js';
 const $ = (id) => document.getElementById(id);
-const fresh = await fetch('steps/new-lines.json').then((r) => r.json());
-const originals = {}, mine = {}; // the code as written, and what you changed
-let now = -1, isNew = [];
+const safe = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
-LESSONS.forEach((lesson, i) => {
-  const li = document.createElement('li'), a = document.createElement('a');
-  a.href = `#${i + 1}`;
-  a.innerHTML = `<b>${i + 1}</b><span>${lesson.title}</span>`;
-  li.append(a);
-  $('rail').append(li);
-});
+// The list of steps on the left
+let count = 0;
+$('rail').innerHTML = PARTS.map(([name, size]) => `<h3>${name}</h3><ol start="${count + 1}">${LESSONS.slice(count, count += size).map((lesson) => {
+  const n = LESSONS.indexOf(lesson) + 1;
+  return `<li><a href="#${n}"><b>${n}</b><span>${lesson.title}</span></a></li>`;
+}).join('')}</ol>`).join('');
+const links = [...$('rail').querySelectorAll('a')];
+for (const icon of new Set(PICTURES.flat().map(([name]) => name))) new Image().src = `img/${icon}.svg`;
 
-// Each file is fetched once. If that fails, the next try starts afresh.
-const files = {};
-const load = (i) => files[i] ??= fetch(`steps/${LESSONS[i].file}.py`)
-  .then((r) => { if (!r.ok) throw new Error(`Could not load step ${i + 1}`); return r.text(); })
-  .catch((error) => { delete files[i]; throw error; });
-
-let wanted = -1;
-async function open(i) {
-  wanted = i;
+let now = -1;
+function open(i) {
   if (i === now) return;
-  const lesson = LESSONS[i], name = `${lesson.file}.py`;
-  originals[i] = await load(i);
-  if (i !== wanted) return; // you went to another step while this one was loading
   now = i;
-  document.title = `${i + 1}. ${lesson.title} | Python for AI, step by step`;
+  const lesson = LESSONS[i];
+  document.title = `${i + 1}. ${lesson.title} | ${NAME}, step by step`;
   $('number').textContent = `Step ${i + 1} of ${LESSONS.length}`;
   $('title').textContent = lesson.title;
   $('text').textContent = lesson.text;
-  $('done').textContent = lesson.done;
-  $('file').textContent = `steps/${name}`;
-  $('tries').innerHTML = lesson.tries.map((t) => `<li>${t}</li>`).join('');
+  $('picture').innerHTML = PICTURES[i].map(([icon, name, words]) => `<li><span><img src="img/${icon}.svg" alt=""></span><div><b>${name}</b><small>${words}</small></div></li>`).join('');
+  mount($('play'), i);
+  $('codename').textContent = CODE;
+  $('lines').innerHTML = lesson.code.map(([line, words]) => `<li><code>${safe(line.trim())}</code><p>${words}</p></li>`).join('');
+  $('file').href = `steps/${lesson.file}`;
+  $('ai').textContent = lesson.ai;
+  quiz(lesson.quiz);
   $('back').disabled = i === 0;
-  $('next').textContent = i === LESSONS.length - 1 ? 'Start again' : 'Next step';
-  [...$('rail').querySelectorAll('a')].forEach((a, k) => { a.classList.toggle('past', k < i); if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
-  $('rail').children[i].scrollIntoView({ block: 'nearest', inline: 'center' });
-  const lines = originals[i].split('\n');
-  isNew = new Set(fresh[name].map((n) => lines[n]));
-  $('editor').value = mine[i] ?? originals[i];
-  mark();
-  // Show the first new line, with a little of the code above it.
-  $('editor').scrollTop = Math.max(0, fresh[name][0] - 3) * parseFloat(getComputedStyle($('editor')).lineHeight);
-  $('editor').scrollLeft = 0;
-  $('out').textContent = '';
-  run();
+  $('next').textContent = i === LESSONS.length - 1 ? 'Start again' : `Next: ${LESSONS[i + 1].title}`;
+  $('progress').style.width = `${(i + 1) / LESSONS.length * 100}%`;
+  links.forEach((a, k) => { a.classList.toggle('past', k < i); if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+  // Keep the current step in view inside the list, without moving the page.
+  const rail = $('rail'), here = links[i].getBoundingClientRect(), box = rail.getBoundingClientRect();
+  rail.scrollBy(here.left - box.left - (box.width - here.width) / 2, here.top < box.top || here.bottom > box.bottom ? here.top - box.top - 80 : 0);
 }
 
-// The lime marks sit behind the text, line for line.
-function mark() {
-  $('marks').innerHTML = $('editor').value.split('\n').map((line) => `<i${isNew.has(line) && line ? ' class="new"' : ''}>\n</i>`).join('');
-  follow();
+function quiz([question, answers, right, why]) {
+  $('question').textContent = question;
+  $('answers').innerHTML = answers.map((a) => `<button>${a}</button>`).join('');
+  $('why').textContent = '';
+  [...$('answers').children].forEach((b, k, all) => {
+    b.onclick = () => {
+      all.forEach((x) => { x.className = ''; });
+      b.className = k === right ? 'right' : 'wrong';
+      $('why').textContent = `${k === right ? 'Right.' : 'Not quite.'} ${why}`;
+    };
+  });
 }
-const follow = () => { $('marks').style.transform = `translateY(${-$('editor').scrollTop}px)`; };
 
-// Python runs in a worker, so a loop that never ends can't freeze this page.
-let worker, ready = false, turn = 0, slow;
-function start() {
-  ready = false;
-  worker = new Worker('worker.js');
-  worker.onerror = () => state('Python could not load. Check your connection and reload the page.');
-  worker.onmessage = ({ data }) => {
-    if (data.ready) { ready = true; if (holdRun) holdRun = false; else run(); return; }
-    if (data.failed) { state('Python could not load. Check your connection and reload the page.'); return; }
-    if (data.turn !== turn) return; // from an older run
-    clearTimeout(slow);
-    $('stop').hidden = true;
-    $('out').textContent = data.text;
-    if (data.error) {
-      const problem = document.createElement('span');
-      problem.className = 'problem';
-      problem.textContent = data.error;
-      $('out').append(problem);
-    }
-    state(data.error ? 'Stopped at an error' : 'Done');
-  };
-}
-const state = (text) => { $('state').textContent = text; };
-
-function run() {
-  if (!ready) { state('Loading Python. The first time can take half a minute.'); return; }
-  state('Running...');
-  worker.postMessage({ code: $('editor').value, turn: ++turn });
-  clearTimeout(slow);
-  slow = setTimeout(() => { $('stop').hidden = false; }, 1500);
-}
-$('stop').onclick = () => {
-  worker.terminate();
-  turn++;
-  $('stop').hidden = true;
-  $('out').textContent = '';
-  start();
-  worker.addEventListener('message', ({ data }) => { if (data.ready) state('Stopped. Change the code and run it again.'); });
-  state('Stopping...');
-  holdRun = true;
-};
-let holdRun = false;
-
-$('editor').addEventListener('scroll', follow);
-$('editor').addEventListener('input', () => { mine[now] = $('editor').value; mark(); });
-let leaving = false;
-$('editor').addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') return run();
-  if (e.key === 'Escape') { leaving = true; return; }
-  if (e.key === 'Tab' && !leaving && !e.shiftKey) { e.preventDefault(); document.execCommand('insertText', false, '    '); }
-  if (e.key !== 'Shift') leaving = false;
-});
-$('run').onclick = run;
-$('undo').onclick = () => { delete mine[now]; $('editor').value = originals[now]; mark(); run(); };
-$('back').onclick = () => { location.hash = now; };
+$('back').onclick = () => { location.hash = now; scrollTo(0, 0); };
 $('next').onclick = () => { location.hash = now === LESSONS.length - 1 ? 1 : now + 2; scrollTo(0, 0); };
-
 const go = () => open(Math.min(LESSONS.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1);
 addEventListener('hashchange', go);
-start();
-await go();
+go();
 window.ready = true;
-
-// Fetch the other steps now, so each one opens at once.
-LESSONS.forEach((_, i) => load(i).catch(() => {}));
