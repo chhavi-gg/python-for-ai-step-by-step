@@ -1,0 +1,14 @@
+{
+ "01-say-something.py": "Welcome to the river library.\nWe have 1200 books.\nIf every visitor takes 3, that is enough for 400 visitors.\n",
+ "02-make-a-choice.py": "We are closed.\nWe open again in 16 hours.\n",
+ "03-go-through-a-list.py": "1 The library opens at 10 and closes at 18.\n2 You can keep a book for three weeks.\n3 The reading room has 24 chairs and free wifi.\n4 Children can join the story hour on Saturday.\n5 A lost card costs 5 euros.\nThat makes 5 notes.\n",
+ "04-write-a-function.py": "book -> ['You can keep a book for three weeks.']\nwifi -> ['The reading room has 24 chairs and free wifi.']\nparking -> nothing found\n",
+ "05-cut-text-into-words.py": "['how', 'long', 'can', 'i', 'keep', 'a', 'book']\n0 [] | The library opens at 10 and closes at 18.\n4 ['a', 'book', 'can', 'keep'] | You can keep a book for three weeks.\n0 [] | The reading room has 24 chairs and free wifi.\n1 ['can'] | Children can join the story hour on Saturday.\n1 ['a'] | A lost card costs 5 euros.\n",
+ "06-count-with-a-dictionary.py": "the   is in 3 of 5 notes\ncan   is in 2 of 5 notes\na     is in 2 of 5 notes\nwifi  is in 1 of 5 notes\nbook  is in 1 of 5 notes\n",
+ "07-give-rare-words-more-weight.py": "the      0.69 #######\ncan      1.10 ###########\nwifi     1.79 ##################\nparking  0.00 \n",
+ "08-find-the-best-note.py": "Is there free wifi?\n   3.58  The reading room has 24 chairs and free wifi.\n   0.00  The library opens at 10 and closes at 18.\nI lost my card\n   3.58  A lost card costs 5 euros.\n   0.00  The library opens at 10 and closes at 18.\nCan I park my car?\n   1.10  You can keep a book for three weeks.\n   1.10  Children can join the story hour on Saturday.\n",
+ "09-turn-text-into-numbers.py": "opening hours  0.99 ####################\nlost card fee  0.13 ###\nstory hour     0.69 ##############\n",
+ "10-write-the-prompt.py": "Answer with the notes below and nothing else.\nIf the notes don't have the answer, say \"I don't know\".\nReply in JSON: {\"answer\": \"...\", \"note\": 1}\n\nNOTES\n[1] A lost card costs 5 euros.\n[2] You can keep a book for three weeks.\n\nQUESTION\nWhat if I lose my card?\n\nAbout 64 tokens.\n",
+ "11-check-the-reply.py": "reply : {\"answer\": \"A new card costs 5 euros.\", \"note\": 1}\nanswer: A new card costs 5 euros.\nsource: A lost card costs 5 euros. \n\nreply : {\"answer\": \"It is free!\", \"note\": 7}\nanswer: None\nsource: IndexError: ask again \n\nreply : Sure! A new card costs 5 euros.\nanswer: None\nsource: JSONDecodeError: ask again \n\n",
+ "12-put-it-together.py": "You : Is there free wifi?\nDesk: The reading room has 24 chairs and free wifi. \n\nYou : I lost my card. What now?\nDesk: A lost card costs 5 euros. \n\nYou : Where can I park?\nDesk: I don't know. \n\n"
+}
