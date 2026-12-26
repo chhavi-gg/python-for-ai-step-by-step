@@ -6,7 +6,13 @@ Learn the Python behind AI in twelve small steps, with pictures and things to cl
 
 ![Twelve steps, from printing a sentence to a helper that answers from your notes](docs/cover.jpg)
 
-You don't need to know any programming.
+| Before you start | |
+| --- | --- |
+| **Who it's for** | Complete beginners. You have never written code, or you forgot it |
+| **Know first** | Nothing |
+| **Why it matters** | Most AI tools and examples are written in Python. If you can read it, you can follow them |
+| **At the end** | You can read simple Python and explain how an AI helper answers from notes |
+| **Time and cost** | About 4 hours in total, free |
 
 ## How each step works
 
@@ -52,10 +58,18 @@ python steps/01-say-something.py
 
 To check all twelve, run `python test/test_steps.py`. To check the page, run `node --test`. To open the guide itself, run `python -m http.server` and go to http://localhost:8000.
 
-## Where to go next
+## Three ideas to try
 
-- [Ten Gemini Projects](https://github.com/chhavi-gg/ten-gemini-projects), [Ten OpenAI Projects](https://github.com/chhavi-gg/ten-openai-projects) or [Ten Claude Projects](https://github.com/chhavi-gg/ten-claude-projects): use a real model.
-- [RAG with Sources](https://github.com/chhavi-gg/rag-with-sources): step 12, grown up.
-- [Agentic AI Learning Path](https://github.com/chhavi-gg/agentic-ai-learning-path): what comes after that.
+- **Easy:** Do steps 1 to 4 again and explain each one to a friend without looking.
+- **Medium:** Write six notes about your own hobby, then work out by hand which one step 8 would pick for a question.
+- **Harder:** Download the code and make step 12 answer from your own notes.
+
+## Where this is used at work
+
+Reading and changing small Python programs is part of the work of AI engineers, data analysts and testers. It also helps product managers talk to them.
+
+## Next step
+
+Use a real model in [Ten Gemini Projects](https://github.com/chhavi-gg/ten-gemini-projects), [Ten OpenAI Projects](https://github.com/chhavi-gg/ten-openai-projects) or [Ten Claude Projects](https://github.com/chhavi-gg/ten-claude-projects). Pick one. Step 12, grown up, is [RAG With Sources](https://github.com/chhavi-gg/rag-with-sources). The whole route is in [the AI path](https://github.com/chhavi-gg/agentic-ai-learning-path).
 
 The icons are [Fluent UI System Color Icons](https://github.com/microsoft/fluentui-system-icons) (MIT). This guide is under the MIT licence. See [LICENSE](LICENSE).
