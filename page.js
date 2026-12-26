@@ -12,10 +12,19 @@ LESSONS.forEach((lesson, i) => {
   $('rail').append(li);
 });
 
+// Each file is fetched once. If that fails, the next try starts afresh.
+const files = {};
+const load = (i) => files[i] ??= fetch(`steps/${LESSONS[i].file}.py`)
+  .then((r) => { if (!r.ok) throw new Error(`Could not load step ${i + 1}`); return r.text(); })
+  .catch((error) => { delete files[i]; throw error; });
+
+let wanted = -1;
 async function open(i) {
+  wanted = i;
   if (i === now) return;
   const lesson = LESSONS[i], name = `${lesson.file}.py`;
-  originals[i] ??= await fetch(`steps/${name}`).then((r) => { if (!r.ok) throw new Error(`Could not load ${name}`); return r.text(); });
+  originals[i] = await load(i);
+  if (i !== wanted) return; // you went to another step while this one was loading
   now = i;
   document.title = `${i + 1}. ${lesson.title} | Python for AI, step by step`;
   $('number').textContent = `Step ${i + 1} of ${LESSONS.length}`;
@@ -71,7 +80,7 @@ function start() {
 const state = (text) => { $('state').textContent = text; };
 
 function run() {
-  if (!ready) { state('Loading Python...'); return; }
+  if (!ready) { state('Loading Python. The first time can take half a minute.'); return; }
   state('Running...');
   worker.postMessage({ code: $('editor').value, turn: ++turn });
   clearTimeout(slow);
@@ -108,3 +117,6 @@ addEventListener('hashchange', go);
 start();
 await go();
 window.ready = true;
+
+// Fetch the other steps now, so each one opens at once.
+LESSONS.forEach((_, i) => load(i).catch(() => {}));
